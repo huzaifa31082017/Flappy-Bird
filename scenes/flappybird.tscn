@@ -1,0 +1,76 @@
+[gd_scene format=3 uid="uid://d1nchmm0k88d8"]
+
+[ext_resource type="Script" uid="uid://c3y41lxsuheie" path="res://scripts/flappybird.gd" id="1_8c35d"]
+[ext_resource type="PackedScene" uid="uid://enka6wakk8k7" path="res://scenes/bird.tscn" id="1_8n540"]
+[ext_resource type="Texture2D" uid="uid://biwjfa1y1d35g" path="res://assets/sprites/bg.jpg" id="2_8c35d"]
+[ext_resource type="PackedScene" uid="uid://dlj7j2vkfwcu4" path="res://scenes/pipe.tscn" id="2_j4yey"]
+[ext_resource type="Texture2D" uid="uid://cvs7nh8sowgqd" path="res://assets/sprites/ground.png" id="5_5r4sj"]
+[ext_resource type="FontFile" uid="uid://x1jtdfu488pk" path="res://assets/fonts/PixelOperator8-Bold.ttf" id="5_ixhyn"]
+[ext_resource type="Texture2D" uid="uid://dbyjmf83c1j1h" path="res://assets/sprites/restart.png" id="7_psjim"]
+[ext_resource type="AudioStream" uid="uid://du3alehvjb67y" path="res://assets/music/Intro Theme.mp3" id="8_r0ri4"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_akgco"]
+size = Vector2(1728, 166)
+
+[node name="Flappybird" type="Node2D" unique_id=727685360]
+script = ExtResource("1_8c35d")
+pipe_scene = ExtResource("2_j4yey")
+
+[node name="Bird" parent="." unique_id=938022212 instance=ExtResource("1_8n540")]
+
+[node name="Background" type="CanvasLayer" parent="." unique_id=466449366]
+layer = -1
+
+[node name="BackgroundImage" type="Sprite2D" parent="Background" unique_id=1558189947]
+position = Vector2(576, 324)
+scale = Vector2(1.565, 1.565)
+texture = ExtResource("2_8c35d")
+
+[node name="PipeTimer" type="Timer" parent="." unique_id=347383045]
+wait_time = 2.0
+autostart = true
+
+[node name="Ground" type="StaticBody2D" parent="." unique_id=23247932]
+
+[node name="Sprite2D" type="Sprite2D" parent="Ground" unique_id=470481178]
+position = Vector2(576, 610)
+texture = ExtResource("5_5r4sj")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Ground" unique_id=697452703]
+position = Vector2(576, 610)
+shape = SubResource("RectangleShape2D_akgco")
+
+[node name="CanvasLayer" type="CanvasLayer" parent="." unique_id=975651512]
+
+[node name="GameOverLabel" type="Label" parent="CanvasLayer" unique_id=1791654909]
+visible = false
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -207.0
+offset_top = -30.0
+offset_right = 207.0
+offset_bottom = 30.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_colors/font_color = Color(0.07058824, 0.07058824, 0.07058824, 1)
+theme_override_fonts/font = ExtResource("5_ixhyn")
+theme_override_font_sizes/font_size = 48
+text = "GAME OVER"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="RestartButton" type="TextureButton" parent="CanvasLayer" unique_id=1609074225]
+visible = false
+offset_left = 546.0
+offset_top = 372.0
+offset_right = 666.0
+offset_bottom = 414.0
+texture_normal = ExtResource("7_psjim")
+
+[node name="BackgroundMusic" type="AudioStreamPlayer2D" parent="." unique_id=1891831504]
+stream = ExtResource("8_r0ri4")
+volume_db = -10.0
+autoplay = true
